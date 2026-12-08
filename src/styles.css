@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@theme {
+  --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: #05060b;
+  --color-surface: #0a0d16;
+  --color-surface-2: #10141f;
+  --color-line: #1a2032;
+  --color-line-strong: #2a3350;
+  --color-fg: #e7ecf8;
+  --color-muted: #8b94b0;
+  --color-faint: #5a637f;
+  --color-accent: #21f2ff;
+  --color-accent-2: #ff2d8f;
+  --color-accent-soft: #072831;
+  --color-acid: #c6ff45;
+
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --radius-image: 8px;
+  --radius-dialog: 10px;
+
+  --shadow-soft: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 24px 60px -32px rgb(0 0 0 / 0.95);
+  --shadow-drawer: 0 0 0 1px rgb(33 242 255 / 0.12), -30px 0 80px -30px rgb(0 0 0 / 0.95);
+  --shadow-glow: 0 0 0 1px rgb(33 242 255 / 0.4), 0 0 34px -8px rgb(33 242 255 / 0.45);
+  --shadow-glow-magenta: 0 0 0 1px rgb(255 45 143 / 0.4), 0 0 34px -8px rgb(255 45 143 / 0.45);
+
+  --animate-marquee: marquee 46s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  --animate-blink: blink 2.6s steps(1) infinite;
+  @keyframes blink {
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0.3; }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line);
+  }
+  html {
+    background: var(--color-bg);
+    color-scheme: dark;
+    overscroll-behavior-y: none;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -12%, rgb(33 242 255 / 0.1), transparent 62%),
+      radial-gradient(ellipse 55% 40% at 100% 4%, rgb(255 45 143 / 0.07), transparent 60%);
+    background-repeat: no-repeat;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #04070b;
+  }
+  img {
+    user-select: none;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070910;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f2739;
+    border: 2px solid #070910;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2f3b57;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+@utility hud {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility image-frame {
+  background: linear-gradient(155deg, #10151f 0%, #06080e 62%, #0b0f19 100%);
+  overflow: hidden;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(33 242 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(33 242 255 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility clip-notch {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+@utility clip-notch-sm {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+
+@utility glow-cyan {
+  text-shadow: 0 0 28px rgb(33 242 255 / 0.5), 0 0 90px rgb(33 242 255 / 0.25);
+}
